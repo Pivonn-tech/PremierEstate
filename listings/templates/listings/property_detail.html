@@ -1,0 +1,79 @@
+{% extends 'listings/base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block content %}
+
+<div class="position-relative" style="height: 60vh; overflow: hidden;">
+    {% if property.property_type == 'HOUSE' %}
+        <img src="{% static 'listings/images/house' %}{{ property.id|divisibleby:8|add:1 }}.jpg" class="w-100 h-100" style="object-fit: cover; filter: brightness(0.7);">
+    {% elif property.property_type == 'RENTAL' %}
+        <img src="{% static 'listings/images/apt' %}{{ property.id|divisibleby:4|add:1 }}.jpg" class="w-100 h-100" style="object-fit: cover; filter: brightness(0.7);">
+    {% else %}
+        <img src="https://placehold.co/1920x1080/1a1b1e/c5a059?text=Prime+Land" class="w-100 h-100" style="object-fit: cover;">
+    {% endif %}
+
+    <div class="position-absolute bottom-0 start-0 w-100 p-5" style="background: linear-gradient(to top, rgba(15,16,18,1), transparent);">
+        <div class="container">
+            <span class="badge bg-gold text-black mb-2">{{ property.get_property_type_display }}</span>
+            <h1 class="display-3 fw-bold text-white">{{ property.title }}</h1>
+            <p class="lead text-white-50"><i class="fa-solid fa-location-dot text-gold me-2"></i> {{ property.location }}</p>
+        </div>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            
+            <div class="col-lg-8">
+                <div class="card border-0 p-4 mb-4" style="background-color: #1A1B1E;">
+                    <h3 class="text-white mb-4">Description</h3>
+                    <p class="text-secondary" style="line-height: 1.8;">
+                        {{ property.description }}
+                        <br><br>
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.
+                    </p>
+
+                    <h3 class="text-white mt-5 mb-4">Gallery</h3>
+                    <div class="rounded overflow-hidden shadow-lg border border-secondary">
+                        <img src="{% static 'listings/images/int' %}{{ property.id|divisibleby:8|add:1 }}.jpg" 
+                             class="w-100" alt="Interior View" 
+                             onerror="this.style.display='none'"> 
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card border-1 border-secondary p-4 sticky-top" style="background-color: #1A1B1E; top: 100px;">
+                    <div class="text-white-50 mb-2">Price</div>
+                    <h2 class="text-gold fw-bold mb-4">KES {{ property.price|intcomma }}</h2>
+
+                    <div class="d-grid gap-3">
+                        <button class="btn btn-gold py-3 fw-bold">
+                            <i class="fa-solid fa-lock me-2"></i> START ESCROW
+                        </button>
+                        <button class="btn btn-outline-light py-2">
+                            <i class="fa-regular fa-envelope me-2"></i> Message Owner
+                        </button>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-top border-secondary">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="width: 50px; height: 50px;">
+                                {{ property.owner.username|make_list|first|upper }}
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="text-white mb-0">Listed by {{ property.owner.username }}</h6>
+                                <small class="text-gold">Verified Owner <i class="fa-solid fa-check-circle"></i></small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

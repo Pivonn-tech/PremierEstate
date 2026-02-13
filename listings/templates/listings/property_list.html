@@ -1,0 +1,134 @@
+{% extends 'listings/base.html' %} {% load static %} {% load humanize %} {%block
+content %}
+
+<header
+    class="position-relative w-100 d-flex align-items-center justify-content-center"
+    style="
+        height: 60vh;
+        min-height: 400px;
+        background:
+            linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),
+            url(&quot;https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80&quot;);
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    "
+
+    <div class="container text-center text-white z-1">
+        <h1 class="display-3 fw-bold mb-3">
+            Discover Your <span class="text-gold">Sanctuary</span>
+        </h1>
+        <p class="lead mb-4 d-none d-md-block">
+            Exclusive properties. Verified owners. Secure escrow.
+        </p>
+
+        <div
+            class="bg-white p-2 rounded-pill shadow-lg d-inline-flex w-100"
+            style="max-width: 600px"
+        >
+            <input
+                type="text"
+                class="form-control border-0 shadow-none ps-4"
+                placeholder="Search city, zip..."
+                style="height: 45px"
+            />
+            <button class="btn btn-gold rounded-pill px-4">SEARCH</button>
+        </div>
+    </div>
+</header>
+
+<section class="py-5">
+    <div class="container">
+        <div
+            class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-5"
+        >
+            <h2 class="fw-bold mb-3 mb-md-0">Latest Properties</h2>
+
+            <select class="form-select w-auto shadow-sm">
+                <option>Newest First</option>
+                <option>Price: Low to High</option>
+            </select>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for property in properties %}
+            <div class="col">
+                <div class="card h-100 card-luxury border-0 shadow-sm">
+                    <div class="position-relative">
+                        <a href="{% url 'property_detail' property.pk %}">
+                            {% if property.property_type == 'HOUSE' %}
+                            <img
+                                src="{% static 'listings/images/house' %}{% cycle '1' '2' '3' '4' '5' '6' '7' '8' %}.jpg"
+                                class="card-img-top object-fit-cover"
+                                style="height: 240px"
+                            />
+                            {% elif property.property_type == 'RENTAL' %}
+                            <img
+                                src="{% static 'listings/images/apt' %}{% cycle '1' '2' '3' '4' %}.jpg"
+                                class="card-img-top object-fit-cover"
+                                style="height: 240px"
+                            />
+                            {% else %}
+                            <img
+                                src="https://placehold.co/600x400/1a1b1e/c5a059?text=Prime+Land"
+                                class="card-img-top object-fit-cover"
+                                style="height: 240px"
+                            />
+                            {% endif %}
+                        </a>
+
+                        <div
+                            class="position-absolute top-0 start-0 m-3 d-flex gap-2"
+                        >
+                            <span class="badge bg-dark text-white shadow-sm"
+                                >{{ property.get_property_type_display }}</span
+                            >
+                        </div>
+
+                        <div
+                            class="position-absolute bottom-0 start-0 w-100 p-3"
+                            style="
+                                background: linear-gradient(
+                                    to top,
+                                    rgba(0, 0, 0, 0.8),
+                                    transparent
+                                );
+                            "
+                        >
+                            <h4 class="text-white fw-bold mb-0">
+                                KES {{ property.price|intcomma|slice:":-3" }}
+                            </h4>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <h5 class="card-title text-truncate">
+                            {{ property.title }}
+                        </h5>
+                        <p class="card-text text-muted small">
+                            <i
+                                class="fa-solid fa-location-dot text-gold me-1"
+                            ></i>
+                            {{ property.location }}
+                        </p>
+
+                        <hr class="opacity-25 my-3" />
+
+                        <div
+                            class="d-flex justify-content-between small text-muted"
+                        >
+                            <span><i class="fa-solid fa-bed"></i> 4 Beds</span>
+                            <span
+                                ><i class="fa-solid fa-ruler-combined"></i>
+                                250m²</span
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}
